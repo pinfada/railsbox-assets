@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Artefacts railsbox</title>
+    <style>
+      :root { color-scheme: light dark; }
+      body { font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+             max-width: 52rem; margin: 3rem auto; padding: 0 1.5rem; line-height: 1.6; }
+      h1 { font-size: 1.5rem; }
+      table { border-collapse: collapse; width: 100%; margin: 1.5rem 0; }
+      th, td { text-align: left; padding: .4rem .8rem; border-bottom: 1px solid #8884; }
+      code { background: #8882; padding: .1rem .3rem; border-radius: 3px; }
+      pre { background: #8881; padding: 1rem; border-radius: 6px; overflow-x: auto; }
+      .note { color: #8889; }
+    </style>
+  </head>
+  <body>
+    <h1>Artefacts railsbox</h1>
+    <p>
+      Hébergement statique des rootfs de base mutualisés. Chaque version est
+      <strong>immuable</strong> : elle n'est jamais réécrite, une correction produit
+      une nouvelle version. Les sandboxes épinglent la leur.
+    </p>
+
+    <table>
+      <thead>
+        <tr><th>Version</th><th>Rootfs</th><th>Morceaux</th><th>Publié</th><th></th></tr>
+      </thead>
+      <tbody>
+      <tr>
+        <td><code>base-3.3</code></td>
+        <td>1449 Mo</td>
+        <td>363</td>
+        <td>332 Mo</td>
+        <td><a href="base-3.3/base-3.3.ext2-parts.json">inventaire</a></td>
+      </tr>
+      <tr>
+        <td><code>base-3.3-r2</code></td>
+        <td>1708 Mo</td>
+        <td>427</td>
+        <td>402 Mo</td>
+        <td><a href="base-3.3-r2/base-3.3-r2.ext2-parts.json">inventaire</a></td>
+      </tr>
+      <tr>
+        <td><code>base-3.3-r3</code></td>
+        <td>1833 Mo</td>
+        <td>459</td>
+        <td>435 Mo</td>
+        <td><a href="base-3.3-r3/base-3.3-r3.ext2-parts.json">inventaire</a></td>
+      </tr>
+      </tbody>
+    </table>
+
+    <h2>Utilisation</h2>
+    <p>
+      Le rootfs est découpé en fichiers-parties compressés en zstd, que v86 lit
+      nativement : il calcule le nom du morceau contenant l'offset demandé et ne
+      télécharge que celui-là. Il n'y a rien à réassembler côté navigateur.
+    </p>
+    <pre>hda: {
+  url: "base-3.3/base-3.3.ext2.zst",
+  async: true,
+  size: &lt;totalBytes de l'inventaire&gt;,
+  use_parts: true,
+  fixed_chunk_size: &lt;chunkBytes de l'inventaire&gt;,
+}</pre>
+    <p class="note">
+      L'instantané <code>-state.bin.gz</code> ne sert pas au visiteur : il permet à
+      la CI d'un mainteneur de capturer le delta de son application.
+    </p>
+    <p class="note">
+      Produit automatiquement par le workflow « Publier la base » de railsbox.
+      Ne pas modifier à la main : la branche est réécrite à chaque publication.
+    </p>
+  </body>
+</html>
